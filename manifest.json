@@ -1,0 +1,21 @@
+{
+  "name": "استعداد التفتيش والتوجيه (CFIE & COPE)",
+  "short_name": "تفتيش وتوجيه",
+  "description": "منصة متنقلة للاستعداد لمباراتي التفتيش التربوي والتوجيه التربوي بالمغرب: 1120 سؤال QCM وبسيكوتقني، 40 بطاقة شفهية، خطة 16 أسبوعاً وملخصات الجيب.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#F9FAFB",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
