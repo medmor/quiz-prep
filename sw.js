@@ -1,5 +1,5 @@
 // Service Worker for Offline PWA Support (GitHub Pages subpath-safe)
-const CACHE_NAME = 'quiz-prep-v3';
+const CACHE_NAME = 'quiz-prep-v4';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
