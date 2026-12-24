@@ -193,8 +193,7 @@
     renderDeckTabs();
     renderCategoryBar();
     updateHeader();
-    buildQueue();
-    showNextQuestion();
+    showView('view-home');
     registerServiceWorker();
   }
 
@@ -235,7 +234,7 @@
   }
 
   // --- Deck Switching & Categories ---
-  function switchDeck(deckId) {
+  function switchDeck(deckId, openQuiz) {
     if (!DECK_CONFIG[deckId]) return;
     stopTimer();
     activeDeckId = deckId;
@@ -246,20 +245,29 @@
     renderDeckTabs();
     renderCategoryBar();
     updateHeader();
-    buildQueue();
-    showView('view-quiz');
-    showNextQuestion();
+    if (openQuiz) {
+      buildQueue();
+      showView('view-quiz');
+      showNextQuestion();
+    }
   }
 
   function renderDeckTabs() {
     document.querySelectorAll('.deck-tab').forEach(tab => {
       const id = tab.dataset.deck;
       tab.classList.toggle('active', id === activeDeckId);
-      const countEl = document.getElementById(`deck-count-${id}`);
-      if (countEl) {
-        countEl.textContent = `${getSeenCount(id)}/${getDeckTotal(id)}`;
+    });
+    document.querySelectorAll('[data-count-for]').forEach(el => {
+      const id = el.dataset.countFor;
+      if (DECK_CONFIG[id]) {
+        el.textContent = `${getSeenCount(id)}/${getDeckTotal(id)}`;
       }
     });
+    const quizTitle = document.getElementById('quiz-deck-title');
+    if (quizTitle && DECK_CONFIG[activeDeckId]) {
+      const icons = { classic: '📘', reforms: '🚀', psychotech: '⚡' };
+      quizTitle.textContent = `${icons[activeDeckId] || '📘'} ${DECK_CONFIG[activeDeckId].shortName}`;
+    }
   }
 
   function renderCategoryBar() {
@@ -324,25 +332,42 @@
 
     renderDeckTabs();
 
-    // Update menu labels
-    const contDesc = document.getElementById('continue-desc');
-    if (prog.nextQ <= total) {
-      contDesc.textContent = `${DECK_CONFIG[activeDeckId].shortName} — السؤال التالي: ${prog.nextQ}`;
-    } else {
-      contDesc.textContent = `${DECK_CONFIG[activeDeckId].shortName} — أكملت كل الأسئلة!`;
-    }
+    // Update Home & Menu labels
+    const continueText = prog.nextQ <= total
+      ? `${DECK_CONFIG[activeDeckId].shortName} — السؤال التالي: ${prog.nextQ}`
+      : `${DECK_CONFIG[activeDeckId].shortName} — أكملت كل الأسئلة!`;
+    document.querySelectorAll('[data-role="continue-desc"]').forEach(el => {
+      el.textContent = continueText;
+    });
 
     const wrongCount = getWrongQuestions(activeDeckId).length;
-    document.getElementById('weak-desc').textContent = `${wrongCount} أسئلة خاطئة في ${DECK_CONFIG[activeDeckId].shortName}`;
-    document.getElementById('random-desc').textContent = `أسئلة مبعثرة من ${DECK_CONFIG[activeDeckId].shortName}`;
-    document.getElementById('reset-desc').textContent = `تصفير تقدم «${DECK_CONFIG[activeDeckId].shortName}» فقط`;
+    const weakText = `${wrongCount} أسئلة خاطئة في ${DECK_CONFIG[activeDeckId].shortName}`;
+    document.querySelectorAll('[data-role="weak-desc"]').forEach(el => {
+      el.textContent = weakText;
+    });
+
+    const randomText = `أسئلة مبعثرة من ${DECK_CONFIG[activeDeckId].shortName}`;
+    document.querySelectorAll('[data-role="random-desc"]').forEach(el => {
+      el.textContent = randomText;
+    });
+
+    const resetText = `تصفير تقدم «${DECK_CONFIG[activeDeckId].shortName}» فقط`;
+    document.querySelectorAll('[data-role="reset-desc"]').forEach(el => {
+      el.textContent = resetText;
+    });
 
     const oralMastered = Object.values(oralProgress).filter(v => v === 'confident').length;
-    document.getElementById('oral-menu-desc').textContent = `${oralData.length} سؤالاً نموذجياً (متقَن: ${oralMastered})`;
+    const oralText = `${oralData.length} سؤالاً نموذجياً (متقَن: ${oralMastered})`;
+    document.querySelectorAll('[data-role="oral-menu-desc"]').forEach(el => {
+      el.textContent = oralText;
+    });
 
     const doneWeeks = Object.values(planProgress.weeks || {}).filter(Boolean).length;
     const planPct = planData.length ? Math.round((doneWeeks / planData.length) * 100) : 0;
-    document.getElementById('plan-menu-desc').textContent = `أنجزت ${doneWeeks} / ${planData.length} أسبوعاً (${planPct}%)`;
+    const planText = `أنجزت ${doneWeeks} / ${planData.length} أسبوعاً (${planPct}%)`;
+    document.querySelectorAll('[data-role="plan-menu-desc"]').forEach(el => {
+      el.textContent = planText;
+    });
   }
 
   // --- Queue ---
@@ -635,8 +660,12 @@
       updateHeader();
       buildQueue();
       closeMenu();
-      showView('view-quiz');
-      showNextQuestion();
+      const quizActive = document.getElementById('view-quiz').classList.contains('active');
+      if (quizActive) {
+        showNextQuestion();
+      } else {
+        showView('view-home');
+      }
     }
   }
 
@@ -1170,8 +1199,20 @@
 
   // --- Views & Menu ---
   function showView(viewId) {
+    if (viewId !== 'view-quiz') stopTimer();
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById(viewId).classList.add('active');
+
+    const fab = document.getElementById('btn-menu');
+    if (fab) {
+      fab.classList.toggle('hidden', viewId === 'view-home');
+    }
+
+    if (viewId === 'view-home') {
+      quizMode = 'sequential';
+      updateHeader();
+    }
+
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -1184,30 +1225,51 @@
     document.getElementById('menu-overlay').classList.add('hidden');
   }
 
-  function returnToQuiz() {
-    showView('view-quiz');
-    if (!answered && currentQuestion && DECK_CONFIG[activeDeckId].hasTimer) {
-      startTimer();
-    }
+  function goHome() {
+    closeMenu();
+    showView('view-home');
   }
 
   // --- Events ---
   function bindEvents() {
-    // Deck tabs
-    document.querySelectorAll('.deck-tab').forEach(tab => {
-      tab.addEventListener('click', () => switchDeck(tab.dataset.deck));
+    // Header title returns to Home
+    document.getElementById('header-title').addEventListener('click', goHome);
+
+    // Home Deck tabs (stay on Home so user picks mode)
+    document.querySelectorAll('#home-deck-switcher .deck-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchDeck(tab.dataset.deck, false));
+    });
+
+    // Quiz Deck tabs (switch deck directly inside Quiz)
+    document.querySelectorAll('#deck-switcher .deck-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchDeck(tab.dataset.deck, true));
+    });
+
+    // Home Dashboard buttons
+    document.getElementById('home-btn-continue').addEventListener('click', continueSequential);
+    document.getElementById('home-btn-weak').addEventListener('click', startWeakReview);
+    document.getElementById('home-btn-random').addEventListener('click', startRandomPractice);
+    document.getElementById('home-btn-oral').addEventListener('click', openOralView);
+    document.getElementById('home-btn-plan').addEventListener('click', openPlanView);
+    document.getElementById('home-btn-summaries').addEventListener('click', openSummariesView);
+    document.getElementById('home-btn-stats').addEventListener('click', showStats);
+    document.getElementById('home-btn-reset').addEventListener('click', resetCurrentDeckProgress);
+    document.getElementById('home-btn-about').addEventListener('click', () => {
+      showView('view-about');
     });
 
     // Quiz actions
     document.getElementById('btn-next').addEventListener('click', showNextQuestion);
     document.getElementById('btn-restart').addEventListener('click', resetCurrentDeckProgress);
     document.getElementById('btn-complete-weak').addEventListener('click', startWeakReview);
+    document.getElementById('btn-complete-home').addEventListener('click', goHome);
     document.getElementById('btn-typo').addEventListener('click', handleTypoFlag);
     document.getElementById('btn-export-typos').addEventListener('click', exportTypos);
 
-    // Menu
+    // Floating Menu
     document.getElementById('btn-menu').addEventListener('click', openMenu);
     document.getElementById('btn-close-menu').addEventListener('click', closeMenu);
+    document.getElementById('btn-home-menu').addEventListener('click', goHome);
     document.getElementById('menu-overlay').addEventListener('click', (e) => {
       if (e.target === document.getElementById('menu-overlay')) closeMenu();
     });
@@ -1222,15 +1284,14 @@
     document.getElementById('btn-reset-progress').addEventListener('click', resetCurrentDeckProgress);
     document.getElementById('btn-about').addEventListener('click', () => {
       closeMenu();
-      stopTimer();
       showView('view-about');
     });
 
-    // Back buttons
-    document.getElementById('btn-back-stats').addEventListener('click', returnToQuiz);
-    document.getElementById('btn-back-about').addEventListener('click', returnToQuiz);
+    // Back buttons (all return to Home Dashboard)
+    document.getElementById('btn-back-stats').addEventListener('click', goHome);
+    document.getElementById('btn-back-about').addEventListener('click', goHome);
     document.querySelectorAll('.btn-back-home').forEach(btn => {
-      btn.addEventListener('click', returnToQuiz);
+      btn.addEventListener('click', goHome);
     });
 
     // Oral controls

@@ -18,7 +18,7 @@
     <!-- Header -->
     <header id="header">
       <div class="header-top">
-        <h1>📚 استعداد التفتيش والتوجيه</h1>
+        <h1 id="header-title" title="العودة إلى الرئيسية">📚 استعداد التفتيش والتوجيه</h1>
         <span id="mode-pill" class="mode-pill hidden"></span>
       </div>
       <div id="stats-bar">
@@ -31,21 +31,116 @@
       </div>
     </header>
 
-    <!-- Main Quiz View (default) -->
-    <div id="view-quiz" class="view active">
-      <!-- Deck Switcher -->
+    <!-- Home View (default landing dashboard) -->
+    <div id="view-home" class="view active">
+      <div class="home-deck-card">
+        <div class="home-deck-label">اختر مجموعة الأسئلة النشطة:</div>
+        <div id="home-deck-switcher" class="deck-switcher" role="tablist" aria-label="اختيار مجموعة الأسئلة">
+          <button class="deck-tab active" data-deck="classic" role="tab">
+            <span class="deck-tab-title">📘 علوم التربية</span>
+            <span class="deck-tab-count" data-count-for="classic">0/1030</span>
+          </button>
+          <button class="deck-tab" data-deck="reforms" role="tab">
+            <span class="deck-tab-title">🚀 المستجدات 24–26</span>
+            <span class="deck-tab-count" data-count-for="reforms">0/60</span>
+          </button>
+          <button class="deck-tab" data-deck="psychotech" role="tab">
+            <span class="deck-tab-title">⚡ البسيكوتقني</span>
+            <span class="deck-tab-count" data-count-for="psychotech">0/30</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="home-section-label">الاختبارات والمراجعة</div>
+      <button id="home-btn-continue" class="menu-btn menu-btn-primary">
+        <span class="menu-icon">▶️</span>
+        <div class="menu-text">
+          <span class="menu-title">متابعة الأسئلة بالتسلسل</span>
+          <span class="menu-desc" data-role="continue-desc">علوم التربية — السؤال التالي: 1</span>
+        </div>
+      </button>
+      <button id="home-btn-weak" class="menu-btn">
+        <span class="menu-icon">🔁</span>
+        <div class="menu-text">
+          <span class="menu-title">مراجعة الأخطاء</span>
+          <span class="menu-desc" data-role="weak-desc">0 أسئلة خاطئة في علوم التربية</span>
+        </div>
+      </button>
+      <button id="home-btn-random" class="menu-btn">
+        <span class="menu-icon">🔀</span>
+        <div class="menu-text">
+          <span class="menu-title">تمرين عشوائي سريع</span>
+          <span class="menu-desc" data-role="random-desc">أسئلة مبعثرة من علوم التربية</span>
+        </div>
+      </button>
+
+      <div class="home-section-label">عدة الاستعداد الشاملة</div>
+      <button id="home-btn-oral" class="menu-btn">
+        <span class="menu-icon">🎤</span>
+        <div class="menu-text">
+          <span class="menu-title">بطاقات الاختبار الشفوي</span>
+          <span class="menu-desc" data-role="oral-menu-desc">40 سؤالاً نموذجياً (متقَن: 0)</span>
+        </div>
+      </button>
+      <button id="home-btn-plan" class="menu-btn">
+        <span class="menu-icon">🗓️</span>
+        <div class="menu-text">
+          <span class="menu-title">خطة الاستعداد (16 أسبوعاً)</span>
+          <span class="menu-desc" data-role="plan-menu-desc">أنجزت 0 / 16 أسبوعاً (0%)</span>
+        </div>
+      </button>
+      <button id="home-btn-summaries" class="menu-btn">
+        <span class="menu-icon">📖</span>
+        <div class="menu-text">
+          <span class="menu-title">ملخصات الجيب وروابط Drive</span>
+          <span class="menu-desc">المرسوم 2.24.140، الريادة، ADVP، الديداكتيك وSVT</span>
+        </div>
+      </button>
+
+      <div class="home-section-label">التتبع والإعدادات</div>
+      <button id="home-btn-stats" class="menu-btn">
+        <span class="menu-icon">📊</span>
+        <div class="menu-text">
+          <span class="menu-title">الإحصائيات والنسخ الاحتياطي</span>
+          <span class="menu-desc">تقدمي + تصدير/استيراد JSON</span>
+        </div>
+      </button>
+      <button id="home-btn-reset" class="menu-btn">
+        <span class="menu-icon">🔄</span>
+        <div class="menu-text">
+          <span class="menu-title">إعادة تعيين المجموعة الحالية</span>
+          <span class="menu-desc" data-role="reset-desc">تصفير تقدم «علوم التربية» فقط</span>
+        </div>
+      </button>
+      <button id="home-btn-about" class="menu-btn">
+        <span class="menu-icon">ℹ️</span>
+        <div class="menu-text">
+          <span class="menu-title">حول التطبيق والمصادر</span>
+          <span class="menu-desc">الشكر، المحتوى، والتثبيت بدون إنترنت</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Quiz View -->
+    <div id="view-quiz" class="view">
+      <div class="view-header">
+        <button id="btn-back-quiz" class="btn-icon btn-back-home" aria-label="الرئيسية">→</button>
+        <h2 id="quiz-deck-title">📘 علوم التربية</h2>
+      </div>
+
+      <!-- Deck Switcher inside Quiz -->
       <div id="deck-switcher" class="deck-switcher" role="tablist" aria-label="مجموعات الأسئلة">
         <button class="deck-tab active" data-deck="classic" role="tab">
           <span class="deck-tab-title">📘 علوم التربية</span>
-          <span class="deck-tab-count" id="deck-count-classic">0/1030</span>
+          <span class="deck-tab-count" data-count-for="classic">0/1030</span>
         </button>
         <button class="deck-tab" data-deck="reforms" role="tab">
           <span class="deck-tab-title">🚀 المستجدات 24–26</span>
-          <span class="deck-tab-count" id="deck-count-reforms">0/60</span>
+          <span class="deck-tab-count" data-count-for="reforms">0/60</span>
         </button>
         <button class="deck-tab" data-deck="psychotech" role="tab">
           <span class="deck-tab-title">⚡ البسيكوتقني</span>
-          <span class="deck-tab-count" id="deck-count-psychotech">0/30</span>
+          <span class="deck-tab-count" data-count-for="psychotech">0/30</span>
         </button>
       </div>
 
@@ -84,6 +179,7 @@
         <div class="complete-actions">
           <button id="btn-restart" class="btn-primary">إعادة من البداية</button>
           <button id="btn-complete-weak" class="btn-secondary hidden">🔁 مراجعة الأخطاء</button>
+          <button id="btn-complete-home" class="btn-secondary">🏠 الرئيسية</button>
         </div>
       </div>
     </div>
@@ -91,7 +187,7 @@
     <!-- Oral Flashcards View -->
     <div id="view-oral" class="view">
       <div class="view-header">
-        <button class="btn-icon btn-back-home" aria-label="رجوع">→</button>
+        <button class="btn-icon btn-back-home" aria-label="الرئيسية">→</button>
         <h2>🎤 بطاقات الاختبار الشفوي</h2>
       </div>
 
@@ -151,7 +247,7 @@
     <!-- 16-Week Study Plan View -->
     <div id="view-plan" class="view">
       <div class="view-header">
-        <button class="btn-icon btn-back-home" aria-label="رجوع">→</button>
+        <button class="btn-icon btn-back-home" aria-label="الرئيسية">→</button>
         <h2>🗓️ خطة الاستعداد (16 أسبوعاً)</h2>
       </div>
 
@@ -185,7 +281,7 @@
     <!-- Pocket Summaries View -->
     <div id="view-summaries" class="view">
       <div class="view-header">
-        <button class="btn-icon btn-back-home" aria-label="رجوع">→</button>
+        <button class="btn-icon btn-back-home" aria-label="الرئيسية">→</button>
         <h2>📖 ملخصات الجيب وروابط Drive</h2>
       </div>
 
@@ -199,7 +295,7 @@
     <!-- Stats & Backup View -->
     <div id="view-stats" class="view">
       <div class="view-header">
-        <button id="btn-back-stats" class="btn-icon" aria-label="رجوع">→</button>
+        <button id="btn-back-stats" class="btn-icon" aria-label="الرئيسية">→</button>
         <h2>📊 الإحصائيات والنسخ الاحتياطي</h2>
       </div>
 
@@ -264,7 +360,7 @@
     <!-- About View -->
     <div id="view-about" class="view">
       <div class="view-header">
-        <button id="btn-back-about" class="btn-icon" aria-label="رجوع">→</button>
+        <button id="btn-back-about" class="btn-icon" aria-label="الرئيسية">→</button>
         <h2>ℹ️ حول التطبيق والمصادر</h2>
       </div>
       <div class="about-card">
@@ -285,30 +381,38 @@
       </div>
     </div>
 
-    <!-- Menu (overlay) -->
+    <!-- Quick Navigation Menu (overlay, accessible from inner views) -->
     <div id="menu-overlay" class="hidden">
       <div id="menu-panel">
         <button id="btn-close-menu" class="btn-icon menu-close" aria-label="إغلاق">✕</button>
+        <button id="btn-home-menu" class="menu-btn">
+          <span class="menu-icon">🏠</span>
+          <div class="menu-text">
+            <span class="menu-title">الصفحة الرئيسية</span>
+            <span class="menu-desc">العودة إلى قائمة جميع الخيارات</span>
+          </div>
+        </button>
+
         <div class="menu-section-label">الاختبارات والمراجعة</div>
         <button id="btn-continue" class="menu-btn menu-btn-primary">
           <span class="menu-icon">▶️</span>
           <div class="menu-text">
             <span class="menu-title">متابعة الأسئلة بالتسلسل</span>
-            <span class="menu-desc" id="continue-desc">السؤال التالي: 1</span>
+            <span class="menu-desc" data-role="continue-desc">السؤال التالي: 1</span>
           </div>
         </button>
         <button id="btn-weak" class="menu-btn">
           <span class="menu-icon">🔁</span>
           <div class="menu-text">
             <span class="menu-title">مراجعة الأخطاء</span>
-            <span class="menu-desc" id="weak-desc">0 أسئلة خاطئة</span>
+            <span class="menu-desc" data-role="weak-desc">0 أسئلة خاطئة</span>
           </div>
         </button>
         <button id="btn-random" class="menu-btn">
           <span class="menu-icon">🔀</span>
           <div class="menu-text">
             <span class="menu-title">تمرين عشوائي سريع</span>
-            <span class="menu-desc" id="random-desc">أسئلة مبعثرة من المجموعة الحالية</span>
+            <span class="menu-desc" data-role="random-desc">أسئلة مبعثرة من المجموعة الحالية</span>
           </div>
         </button>
 
@@ -317,14 +421,14 @@
           <span class="menu-icon">🎤</span>
           <div class="menu-text">
             <span class="menu-title">بطاقات الاختبار الشفوي</span>
-            <span class="menu-desc" id="oral-menu-desc">40 سؤالاً نموذجياً (متقَن: 0)</span>
+            <span class="menu-desc" data-role="oral-menu-desc">40 سؤالاً نموذجياً (متقَن: 0)</span>
           </div>
         </button>
         <button id="btn-plan" class="menu-btn">
           <span class="menu-icon">🗓️</span>
           <div class="menu-text">
             <span class="menu-title">خطة الاستعداد (16 أسبوعاً)</span>
-            <span class="menu-desc" id="plan-menu-desc">تقدم الخطة: 0%</span>
+            <span class="menu-desc" data-role="plan-menu-desc">أنجزت 0 / 16 أسبوعاً (0%)</span>
           </div>
         </button>
         <button id="btn-summaries" class="menu-btn">
@@ -347,7 +451,7 @@
           <span class="menu-icon">🔄</span>
           <div class="menu-text">
             <span class="menu-title">إعادة تعيين المجموعة الحالية</span>
-            <span class="menu-desc" id="reset-desc">تصفير تقدم المجموعة النشطة فقط</span>
+            <span class="menu-desc" data-role="reset-desc">تصفير تقدم المجموعة النشطة فقط</span>
           </div>
         </button>
         <button id="btn-about" class="menu-btn">
@@ -360,8 +464,8 @@
       </div>
     </div>
 
-    <!-- Floating menu button -->
-    <button id="btn-menu" class="fab" aria-label="القائمة">☰</button>
+    <!-- Floating menu button (hidden on Home view) -->
+    <button id="btn-menu" class="fab hidden" aria-label="القائمة">☰</button>
   </div>
 
   <script src="js/app.js"></script>

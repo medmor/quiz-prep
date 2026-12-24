@@ -65,6 +65,7 @@ body {
 #header h1 {
   font-size: 1.25rem;
   color: var(--primary);
+  cursor: pointer;
 }
 
 .mode-pill {
@@ -130,6 +131,45 @@ body {
 .view-header h2 {
   font-size: 1.2rem;
   margin: 0;
+}
+
+/* Home Dashboard */
+.home-deck-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+
+.home-deck-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.home-deck-card .deck-switcher {
+  margin-bottom: 0;
+}
+
+.home-section-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin: 14px 4px 7px;
+}
+
+#view-home .menu-btn {
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 13px 14px;
+  margin-bottom: 9px;
+}
+
+#view-home .menu-btn-primary {
+  background: var(--primary-bg);
+  border-color: var(--primary);
 }
 
 /* Deck Switcher */
